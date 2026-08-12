@@ -114,10 +114,89 @@ body {
   gap: 14px;
 }
 
-.brand-logo {
-  height: 34px;
+/* Logo White Background & Orbiting Pulse Border */
+.logo-pulse-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border-radius: 10px;
+  text-decoration: none;
+  overflow: visible;
+  transition: transform var(--transition);
+}
+
+.logo-pulse-box:hover {
+  transform: scale(1.03);
+}
+
+.logo-white-bg {
+  position: relative;
+  background: #ffffff;
+  padding: 5px 14px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3), 0 0 15px rgba(32, 214, 181, 0.15);
+}
+
+.logo-white-bg .brand-logo {
+  height: 28px;
   width: auto;
   object-fit: contain;
+  display: block;
+}
+
+.logo-orbit-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+}
+
+.orbit-track {
+  fill: none;
+  stroke: rgba(32, 214, 181, 0.25);
+  stroke-width: 1.5;
+}
+
+.orbit-glow-line {
+  fill: none;
+  stroke: #20d6b5;
+  stroke-width: 2;
+  stroke-dasharray: 45 360;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 4px #20d6b5);
+  animation: orbitDash 3s linear infinite;
+}
+
+.orbit-dot {
+  fill: #20d6b5;
+  filter: drop-shadow(0 0 6px #20d6b5) drop-shadow(0 0 10px #ffffff);
+  offset-path: rect(1.5px 100% 100% 1.5px round 8px);
+  animation: orbitCirculate 3s linear infinite;
+}
+
+@keyframes orbitDash {
+  to {
+    stroke-dashoffset: -405;
+  }
+}
+
+@keyframes orbitCirculate {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
 }
 
 .deck-tagline {
@@ -846,6 +925,118 @@ body {
   gap: 10px;
   font-size: 0.85rem;
   color: #f1f5f9;
+}
+
+/* Repository Highlight Banner (Slide 10) */
+.repo-highlight-banner {
+  background: linear-gradient(135deg, rgba(255, 184, 0, 0.08) 0%, rgba(13, 23, 56, 0.9) 60%, rgba(32, 214, 181, 0.1) 100%);
+  border: 1.5px solid rgba(255, 184, 0, 0.45);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 184, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition);
+}
+
+.repo-highlight-banner:hover {
+  border-color: var(--cp-gold);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 35px rgba(255, 184, 0, 0.35);
+  transform: translateY(-2px);
+}
+
+.repo-highlight-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #ffb800, #20d6b5);
+}
+
+@media (min-width: 800px) {
+  .repo-highlight-banner {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.repo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-size: 0.725rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--cp-gold);
+  background: rgba(255, 184, 0, 0.12);
+  border: 1px solid rgba(255, 184, 0, 0.3);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 8px;
+}
+
+.pulse-dot-amber {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffb800;
+  box-shadow: 0 0 8px #ffb800;
+  animation: pulseAmber 2s infinite;
+}
+
+@keyframes pulseAmber {
+  0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 8px #ffb800; }
+  50% { transform: scale(1.4); opacity: 0.6; box-shadow: 0 0 16px #ffb800; }
+}
+
+.repo-banner-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.repo-banner-desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  max-width: 700px;
+}
+
+.btn-repo-glow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #060b19;
+  background: linear-gradient(135deg, #ffb800 0%, #f59e0b 100%);
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(255, 184, 0, 0.4);
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn-repo-glow:hover {
+  background: linear-gradient(135deg, #ffc424 0%, #ffb800 100%);
+  box-shadow: 0 8px 30px rgba(255, 184, 0, 0.6);
+  transform: translateY(-2px) scale(1.02);
+  color: #060b19;
 }
 
 .final-cta-bar {
